@@ -102,7 +102,7 @@ module Jekyll
 
       # 4. Calculate all other milestone events deterministically
       preseason_claims_date = nfl_start_date - 2
-      trade_deadline_date = nfl_start_date + (13 * 7) - 1 # Conclusion of Week 13
+      trade_deadline_date = nfl_start_date + (12 * 7) + 4 # Monday of Week 13 (Sleeper locks trades after MNF)
       regular_season_end_date = nfl_start_date + (14 * 7) # Start of Week 15
       wildcard_date = nfl_start_date + (14 * 7)
       semifinals_date = nfl_start_date + (15 * 7)
@@ -180,7 +180,7 @@ module Jekyll
           'date' => trade_deadline_date.to_s,
           'formatted_date' => trade_deadline_date.strftime('%B %d, %Y'),
           'rule_ref' => '/rules/#3-trading--draft-pick-exchanges',
-          'description' => 'Conclusion of Week 13. Final deadline to complete player and draft pick trades for the season.'
+          'description' => 'Trades lock in Sleeper when Monday Night Football ends in Week 13. Trades must be accepted in Sleeper before then.'
         },
         {
           'id' => 'regular_season_end',

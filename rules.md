@@ -59,7 +59,7 @@ Trading during the off-season (when automated platform trading is inactive) is m
 
 ### Trade Deadline
 
-* The trade deadline occurs at the conclusion of **Week 13** of the NFL regular season. No further in-season trades are permitted once Week 13 concludes until the off-season window opens.
+* The trade deadline occurs at the conclusion of **Week 13** of the NFL regular season, when the final Week 13 game (typically Monday Night Football) ends and Sleeper locks trades. Trades must be accepted in Sleeper before then. No further in-season trades are permitted until the off-season window opens.
 
 ---
 
@@ -201,7 +201,7 @@ A live, synchronized timeline with exact dates for the current season can be vie
 | **2 Days Before Season** | **Pre-Season Claims** (First round draft order), Free Agency starts following claims |
 | **Kickoff (Week 1)** | **League Dues Hard Cutoff** (Prior to NFL season opener kickoff) |
 | **Kickoff (Week 1)** | **In-Season Claims & Waivers Active** (Kickoff lineup locks) |
-| **Conclusion of Week 13** | **Trade Deadline** (In-season player & pick trades close) |
+| **End of Week 13 Monday Night Football** | **Trade Deadline** (In-season player & pick trades close) |
 | **End of Regular Season (Week 14)** | **Free Agency Closes** at start of first playoff game (before teams are eliminated) |
 | **Weeks 15 – 17** | **AFFL Playoffs, Super Bowl & Toilet Bowl Completion** |
 | **Pro Bowl (February)** | **Off-Season Governance & Trading Window Opens** |

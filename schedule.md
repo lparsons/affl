@@ -88,5 +88,5 @@ Welcome to the official schedule and calendar for The Art of Fantasy Football Le
 | **Waiver Wire Claims** | **Wednesday Morning** *(automated)* | Unclaimed players become free agents after claims process. |
 | **Free Agent Add/Drop** | **Individual Game Kickoff** | Unlocked players may be added/dropped until their scheduled kickoff. |
 | **Lineup Locks** | **Individual Game Kickoff** | Starters and bench players lock automatically once their game begins. |
-| **Trade Deadline** | **Conclusion of Week 13** | In-season trades lock after Week 13 games conclude. |
+| **Trade Deadline** | **End of Week 13 Monday Night Football** | Sleeper locks trades when the last Week 13 game ends. Trades must be accepted in Sleeper before then. |
 | **Playoff Free Agency Lock** | **Start of Week 15** | Free agency locks for the season before the first playoff kickoff. |
