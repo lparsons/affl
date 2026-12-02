@@ -15,9 +15,11 @@ None.
 
 ## Next steps
 
-1. Tuesday, Dec 8: confirm the site updated by early afternoon. If not, run the workflow by hand (GitHub app → Actions → Deploy AFFL to GitHub Pages → Run workflow).
-2. If scheduled runs keep landing late, consider an external trigger (cron-job.org calling `workflow_dispatch` with a fine-grained token). Not done yet because the token expires silently.
-3. Other computer: `git pull`, then `bundle install` so the pre-commit hook can run RuboCop.
+1. **Fix the homepage switching to the playoffs view too early (reported Dec 2).** The 2026 homepage shows only a top-4 "Championship Hunt" list, with no clinch status. Cause: `calculate_league_state` in `_plugins/sleeper_generator.rb` (~line 442) hard-codes `playoffs` to start on Dec 1, but the regular season runs through Week 14. So `_includes/home/playoffs.html` (top 4 only, no clinch badges) replaces `regular_season.html` (full standings, clinch badges and legend). Fix: base the phase on the Week 15 start from `league_calendar.rb` or on Sleeper's league status. Also improve `playoffs.html`: show all 6 seeds with badges, plus the Toilet Bowl teams.
+2. **Fix the "Live Playoff Bracket" link, which opens a blank page (reported Dec 2).** It's in `_includes/home/playoffs.html` and points to `https://sleeper.com/leagues/<id>/playoffs`, which is probably not a real Sleeper route. Find the correct bracket URL, or render the bracket on the site from `winners_bracket`/`losers_bracket` (already fetched by `_scripts/update_standings.rb`). Check the "Current Matchups" (`/matchup`) link too.
+3. Tuesday, Dec 8: confirm the site updated by early afternoon. If not, run the workflow by hand (GitHub app → Actions → Deploy AFFL to GitHub Pages → Run workflow).
+4. If scheduled runs keep landing late, consider an external trigger (cron-job.org calling `workflow_dispatch` with a fine-grained token). Not done yet because the token expires silently.
+5. Other computer: `git pull`, then `bundle install` so the pre-commit hook can run RuboCop.
 
 ## Known issues & gotchas
 
