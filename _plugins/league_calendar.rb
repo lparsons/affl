@@ -180,7 +180,8 @@ module Jekyll
           'date' => trade_deadline_date.to_s,
           'formatted_date' => trade_deadline_date.strftime('%B %d, %Y'),
           'rule_ref' => '/rules/#3-trading--draft-pick-exchanges',
-          'description' => 'Trades lock in Sleeper when Monday Night Football ends in Week 13. Trades must be accepted in Sleeper before then.'
+          'description' => 'Trades lock in Sleeper when Monday Night Football ends in Week 13. ' \
+                           'Trades must be accepted in Sleeper before then.'
         },
         {
           'id' => 'regular_season_end',
