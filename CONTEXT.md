@@ -15,8 +15,8 @@ None.
 
 ## Next steps
 
-1. **Fix the homepage switching to the playoffs view too early (reported Dec 2).** The 2026 homepage shows only a top-4 "Championship Hunt" list, with no clinch status. Cause: `calculate_league_state` in `_plugins/sleeper_generator.rb` (~line 442) hard-codes `playoffs` to start on Dec 1, but the regular season runs through Week 14. So `_includes/home/playoffs.html` (top 4 only, no clinch badges) replaces `regular_season.html` (full standings, clinch badges and legend). Fix: base the phase on the Week 15 start from `league_calendar.rb` or on Sleeper's league status. Also improve `playoffs.html`: show all 6 seeds with badges, plus the Toilet Bowl teams.
-2. **Fix the "Live Playoff Bracket" link, which opens a blank page (reported Dec 2).** It's in `_includes/home/playoffs.html` and points to `https://sleeper.com/leagues/<id>/playoffs`, which is probably not a real Sleeper route. Find the correct bracket URL, or render the bracket on the site from `winners_bracket`/`losers_bracket` (already fetched by `_scripts/update_standings.rb`). Check the "Current Matchups" (`/matchup`) link too.
+1. **Fix the homepage switching to the playoffs view on Dec 1, a phase too early** ([#1](https://github.com/lparsons/affl/issues/1)). `calculate_league_state` in `_plugins/sleeper_generator.rb` hard-codes the date, so the top-4-only `playoffs.html` replaces the full standings with clinch badges until Week 15.
+2. **Fix the "Live Playoff Bracket" link, which opens a blank page** ([#2](https://github.com/lparsons/affl/issues/2)). It points to `sleeper.com/leagues/<id>/playoffs`, probably not a real Sleeper route.
 3. Tuesday, Dec 8: confirm the site updated by early afternoon. If not, run the workflow by hand (GitHub app → Actions → Deploy AFFL to GitHub Pages → Run workflow).
 4. If scheduled runs keep landing late, consider an external trigger (cron-job.org calling `workflow_dispatch` with a fine-grained token). Not done yet because the token expires silently.
 5. Other computer: `git pull`, then `bundle install` so the pre-commit hook can run RuboCop.
@@ -25,7 +25,7 @@ None.
 
 - GitHub starts scheduled workflows hours late or skips them under load (7–9 hours late on Tuesdays in Nov 2026). Don't rely on any single cron time.
 - The pre-commit hook needs `git config core.hooksPath .githooks` on each machine, plus `bundle install`.
-- `gh` CLI isn't installed on this machine; the public GitHub API via `curl` works for checking runs.
+- `gh` CLI is installed and signed in on this machine (as of Dec 2). Shells that were already open may need `C:\Program Files\GitHub CLI` added to `PATH`.
 - Python isn't installed; use Ruby for scripting (for example, parsing JSON).
 
 ## Recent sessions
