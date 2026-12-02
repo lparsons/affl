@@ -24,3 +24,8 @@ end
 # Lock `http_parser.rb` gem to `v0.6.x` on JRuby builds since newer versions of the gem
 # do not have a Java counterpart.
 gem 'http_parser.rb', '~> 0.6.0', platforms: [:jruby]
+
+# Linting: pinned here so the pre-commit hook and CI run the exact same RuboCop version
+group :development do
+  gem 'rubocop', '~> 1.93', require: false
+end

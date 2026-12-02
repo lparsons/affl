@@ -57,9 +57,8 @@ jobs:
       - name: Lint Ruby Code (RuboCop)
         # Skipped on scheduled syncs: the code has not changed, and lint must never block a data refresh
         if: github.event_name != 'schedule'
-        run: |
-          gem install rubocop --no-document
-          rubocop --format github --format progress _plugins/ _scripts/
+        # Uses the Gemfile.lock-pinned version, the same one the pre-commit hook runs
+        run: bundle exec rubocop --format github --format progress _plugins/ _scripts/
 
       - name: Fetch Latest Sleeper Standings & Matchups
         run: |
