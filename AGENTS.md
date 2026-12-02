@@ -1,4 +1,6 @@
-# The Art of Fantasy Football League (AFFL) - Project Context
+# The Art of Fantasy Football League (AFFL) - Agent Guide
+
+This file holds standing instructions: what the project is, how it is built, and the conventions to follow. **Current status lives in [CONTEXT.md](CONTEXT.md).** Read it at the start of a session and update it at the end (the `wrap` skill does this). Don't record status, recent changes, or to-do lists here.
 
 ## Project Overview
 
@@ -6,7 +8,7 @@ The Art of Fantasy Football League (AFFL) website is a Jekyll-based static site 
 
 - **Main Technologies:** Jekyll 4, Ruby 3.2, Liquid, Sass, Sleeper API, GitHub Actions.
 - **Hosting Target:** GitHub Pages (`https://lparsons.github.io/affl/`).
-- **CI/CD:** `.github/workflows/deploy.yml` (Automated build & weekly Sleeper sync on Tuesdays–Thursdays for finalized records & stat corrections).
+- **CI/CD:** `.github/workflows/deploy.yml` builds and deploys on every push to `main`, and syncs Sleeper data on a schedule (several times on Tuesdays in season, plus Wednesday and Thursday for stat corrections). Lint runs on push and pull requests but is skipped on scheduled runs, so it can never block a data refresh.
 
 ## Core Architecture
 
@@ -22,16 +24,11 @@ The Art of Fantasy Football League (AFFL) website is a Jekyll-based static site 
   - `records.md`: All-time record book and hall of champions.
   - `about.md`: League mission, roster format, scoring summary, and contact information.
 
-## Recent Updates & Bug Fixes
+## Conventions
 
-- **Decoupled Seasons Dashboard Architecture:**
-  - Migrated `seasons.md` to `seasons.html` and extracted ~800 lines of client-side JavaScript into a standalone asset file `assets/js/seasons-dashboard.js`.
-  - Resolves linter blind spots and keeps `.md` files reserved strictly for pure Markdown content.
-- **In-Progress Week & 0–0 Matchup Filtering (Seasons Dashboard):**
-  - Resolved issue where active/incomplete weeks (e.g., Week 4 with 0–0 scores) populated "Closest Nail-Biters" and "Wildest Shootouts".
-  - `_plugins/sleeper_generator.rb` now restricts season superlative calculations and career matchups strictly to completed weeks (`completed_weeks_limit`) and ignores unplayed `0 <= points` matchups.
-  - `assets/js/seasons-dashboard.js` UI safely validates `winner_points > 0 && loser_points > 0 && total_points > 0` before rendering matchup cards and single-game highs.
-  - `_scripts/update_standings.rb` persists Sleeper's `last_scored_leg` to season JSONs.
+- Keep `.md` files pure Markdown. Pages with substantial client-side JavaScript use an `.html` template plus a separate file in `assets/js/` (as `seasons.html` does with `assets/js/seasons-dashboard.js`), so the linters can see all the code.
+- Never let in-progress or unplayed weeks into season superlatives, career logs, or matchup showcases. Limit calculations to completed weeks (`completed_weeks_limit`, from Sleeper's `last_scored_leg`) and skip matchups with zero points. The dashboard UI also checks `winner_points > 0 && loser_points > 0 && total_points > 0` before rendering matchup cards and single-game highs.
+- Ruby must pass RuboCop (config in `.rubocop.yml`, max line length 140). Markdown must pass markdownlint.
 
 ## Building and Running Locally
 
@@ -40,7 +37,16 @@ The Art of Fantasy Football League (AFFL) website is a Jekyll-based static site 
 - **Build Site:** `.\bin\jekyll.cmd build` or `bundle exec jekyll build`
 - **Update Sleeper Data:** `ruby _scripts\update_standings.rb` (or `.\update_affl.bat`)
 - **Lint Markdown:** `npx markdownlint-cli "**/*.md"` (Auto-fix with `--fix`)
-- **Enable Git Hook:** `git config core.hooksPath .githooks`
+- **Lint Ruby:** `bundle exec rubocop _plugins/ _scripts/` (Auto-correct safe offenses with `-a`). RuboCop is pinned in the `Gemfile`, so this matches CI exactly.
+- **Enable Git Hook:** `git config core.hooksPath .githooks`. The pre-commit hook checks for conflict markers, lints staged Markdown, and lints staged Ruby with RuboCop. It blocks the commit if RuboCop can't run, so run `bundle install` first.
+
+### Setting Up Another Computer
+
+1. Clone or pull the repository: `git pull origin main`
+2. Run `bundle install`.
+3. Enable the hook: `git config core.hooksPath .githooks`
+4. Update Sleeper data: `.\update_affl.bat` or `ruby _scripts\update_standings.rb`
+5. Run the local server (`.\bin\jekyll.cmd serve`) and check the seasons dashboard and completed weeks.
 
 ---
 
@@ -60,12 +66,3 @@ When setting up the 2026 season in the Sleeper App/Web:
 - [ ] **Trade Deadline:** Set to **Week 13**.
 - [ ] **LeagueSafe:** Create LeagueSafe pool for 2026 dues and post link in Sleeper chat.
 - [ ] **Dues Enforcement:** Verify all 12 teams are paid in full or arranged prior to the NFL season opener kickoff; apply Sleeper transaction freeze to any unpaid managers.
-
----
-
-## 🎯 Next Steps on Other Computer
-
-1. Clone / Pull repository: `git pull origin main`
-2. Run `bundle install` (if Ruby/bundler installed).
-3. Update Sleeper data: `.\update_affl.bat` or `ruby _scripts\update_standings.rb`.
-4. Run local server: `.\bin\jekyll.cmd serve` and verify season dashboard and completed weeks.
